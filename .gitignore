@@ -1,0 +1,37 @@
+# Artefactos de compilación (Rust)
+/target/
+**/*.rs.bk
+*.pdb
+/blockpass
+Cargo.lock
+
+# Datos sensibles, bóvedas, exportaciones y respaldos de Blockpass
+*.bpv
+*.bpe
+*.bak
+*.attempts
+.blockpass.tmp.*
+/backups/
+
+# Agentes, herramientas locales y secretos de entorno
+.agents/
+.gemini/
+.claude/
+.cursor/
+.env
+.env.*
+
+# Cachés de Python / pruebas temporales
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.test
+
+# Editores y archivos del sistema operativo
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

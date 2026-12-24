@@ -1,0 +1,52 @@
+[package]
+name = "blockpass"
+version = "0.1.0"
+edition = "2021"
+description = "Secure, offline, universal Linux TUI password manager with authenticated encryption"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+# TUI & terminal handling
+ratatui = "0.29"
+crossterm = "0.28"
+unicode-segmentation = "1"
+unicode-width = "0.2"
+signal-hook = "0.3"
+
+# Cryptography (100% pure Rust, static-musl compatible)
+argon2 = "0.5"
+chacha20poly1305 = { version = "0.10", features = ["std"] }
+blake3 = "1"
+hmac = "0.12"
+sha1 = "0.10"
+sha2 = "0.10"
+data-encoding = "2"
+rand = "0.8"
+
+# Memory hygiene & constant-time primitives
+zeroize = { version = "1", features = ["derive"] }
+subtle = "2"
+
+# Linux process & memory hardening (prctl, setrlimit, mlock)
+libc = "0.2"
+
+# Domain, serialization & CLI
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+time = { version = "0.3", features = ["formatting", "parsing", "serde"] }
+directories = "5"
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# Keep unwind enabled so Drop guards (ZeroizeOnDrop + terminal restoration) run on panic.
+panic = "unwind"
